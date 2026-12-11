@@ -40,7 +40,7 @@ cost control and operational visibility.
 - [ ] Complete technical documentation
 
 ## Architecture
-Architecture diagram will be added here.
+![Azure Architecture](architecture/architecture-diagram.png)
 
 ## Implementation
 Detailed implementation steps will be documented
