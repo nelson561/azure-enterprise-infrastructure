@@ -37,8 +37,59 @@ ownership tracking and cost organization.
 
 ![Resource Tags](../screenshots/04-resource-group-tags.png)
 
+
 ## Identity and Access Management
+
+### Test User
+
+| Setting | Value |
+|---|---|
+| Display Name | Cloud Support User |
+| Username | cloudsupport01 |
+| User Type | Member |
+| Directory Role | None |
+| Account Status | Enabled |
+
+A non-administrative test identity was created
+to validate least-privilege access.
+
+### Security Group
+
+| Setting | Value |
+|---|---|
+| Group Name | sg-azure-lab-readers |
+| Group Type | Security |
+| Membership Type | Assigned |
+| Intended Access | Read-only |
+| Member | Cloud Support User |
+
+A dedicated security group provides centralized
+management of permissions rather than assigning
+access individually to each employee.
+
+### Design Rationale
+
+Group-based access management improves scalability,
+simplifies administration and supports the principle
+of least privilege.
+
+### Evidence
+
+![Entra Test User](../screenshots/05-entra-test-user.png)
+
+![Security Group](../screenshots/06-security-group.png)
+
+### Role-Based Access Control
+
 Pending implementation.
+
+### Access Validation
+
+- [ ] Verify group membership
+- [ ] Verify Reader role assignment
+- [ ] Verify authorized read operations
+- [ ] Verify unauthorized write operations
+
 
 ## Resource Locks
 Pending implementation.
