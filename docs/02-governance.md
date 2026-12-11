@@ -81,7 +81,33 @@ of least privilege.
 
 ### Role-Based Access Control
 
-Pending implementation.
+
+## Role-Based Access Control
+
+| Configuration | Value |
+|---|---|
+| Security Principal | sg-azure-lab-readers |
+| Role | Reader |
+| Scope | rg-enterprise-lab-eastus |
+
+## Design Rationale
+Access is assigned at the resource group scope
+to implement least privilege.
+
+The Reader role provides management-plane read
+permissions without granting resource modification
+or deletion permissions.
+
+Role assignments are group-based to simplify
+access administration.
+
+## Validation
+A separate non-administrative test account is used
+to verify authorized and unauthorized operations.
+
+## Evidence
+![RBAC Assignment](../screenshots/07-reader-role-assignment.png)
+
 
 ### Access Validation
 
