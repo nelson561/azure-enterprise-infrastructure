@@ -118,10 +118,113 @@ to verify authorized and unauthorized operations.
 
 
 ## Resource Locks
-Pending implementation.
 
+| Setting | Value |
+|---|---|
+| Lock Name | lock-enterprise-delete-protection |
+| Lock Type | CanNotDelete |
+| Scope | Enterprise resource group |
+
+## Purpose
+Protect infrastructure from accidental deletion.
+
+## Validation
+A temporary resource group is used to verify that
+a Delete lock prevents management-plane deletion
+even when the administrator has sufficient RBAC
+permissions.
+
+## Cleanup Considerations
+Resource locks must be reviewed and removed
+when authorized infrastructure cleanup is required.
 ## Azure Policy
-Pending implementation.
+
+| Setting | Value |
+|---|---|
+| Assignment | policy-require-environment-tag |
+| Definition | Require a tag on resources |
+| Scope | Enterprise resource group |
+| Required Tag | Environment |
+
+## Purpose
+Enforce consistent resource tagging and improve
+governance compliance across the environment.
+
+## Validation
+- [ ] Policy assignment created
+- [ ] Untagged resource deployment denied
+- [ ] Tagged resource deployment successful
+- [ ] Temporary test resources removed
+
+## Lessons Learned
+Azure RBAC determines what operations a principal
+is authorized to perform.
+
+Azure Policy evaluates whether resource
+configurations comply with organizational rules.
+
+
+
+Commit message: Enforce resource tagging standards with Azure Policy
+
+Step 9 — Update your GitHub work log
+Open your existing logs/work-log.md and append this section.
+
+## Session 002 - Governance and Resource Management
+
+Date:
+Duration:
+Status:
+
+### Objectives
+- Configure Azure cost management
+- Create enterprise resource group
+- Implement resource tagging
+- Create Entra ID test identities
+- Configure group-based RBAC
+- Implement resource locks
+- Configure Azure Policy
+
+### Completed Tasks
+-
+
+### Resources Created
+-
+
+### Validation Results
+-
+
+### Problems Encountered
+-
+
+### Troubleshooting & Resolutions
+
+### 1. Azure Policy Not Enforcing
+- **Issue:** Azure Policy was assigned but not enforcing rules.
+- **Cause:** Policy enforcement was disabled.
+- **Resolution:** Enabled enforcement in the policy assignment.
+- **Status:** Resolved ✅
+
+### 2. Unable to Delete Virtual Network (VNet)
+- **Issue:** Azure prevented VNet deletion.
+- **Cause:** An inherited resource lock at the Resource Group scope.
+- **Resolution:** Removed the resource lock from the Resource Group.
+- **Status:** Resolved ✅
+
+### Concepts Learned
+- Azure RBAC and scope inheritance
+- Least-privilege access
+- Microsoft Entra security groups
+- Resource locks
+- Azure Policy
+- Cost governance
+
+### Azure Spending
+Actual spending:
+
+### Next Session
+Virtual network deployment, subnet configuration
+and network security groups.
 
 ## Validation Results
 Pending testing.
