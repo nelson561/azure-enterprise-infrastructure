@@ -45,7 +45,7 @@ A small organization needs to migrate its infrastructure to Azure while maintain
 - [x] Deploy virtual networks and subnets
 - [x] Configure network security
 - [x] Deploy Linux virtual machines
-- [ ] Deploy Windows virtual machines
+- [x] Deploy Windows virtual machines
 - [x] Configure secure administrative access through Azure Bastion
 - [x] Implement Azure RBAC
 - [x] Configure managed identities
