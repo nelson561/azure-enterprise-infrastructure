@@ -146,11 +146,11 @@ Status: Implemented; recovery exercise documented, final evidence review pending
 
 ### Phase 8 — Final Validation and Infrastructure as Code
 
-Status: Next phase
+Status: Bicep templates authored; compilation and live deployment validation pending.
 
 - Retest failed and pending network/security controls
 - Confirm the alert instance and backup integrity evidence
-- Build a parameterized Bicep deployment in a separate lab resource group
+- Author reusable Bicep network and security modules for a separate lab resource group (complete)
 - Run deployment validation and what-if before provisioning
 - Document cost and cleanup checks
 
