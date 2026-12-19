@@ -2,7 +2,9 @@
 
 ## Project Status
 
-**In Progress — Core Infrastructure, Security and Monitoring Implemented**
+**In Progress — Infrastructure deployed, monitoring validated and VM recovery exercise documented**
+
+Remaining work: close outstanding security validation tests, confirm end-to-end alert and recovery integrity evidence, and complete infrastructure-as-code automation.
 
 ## Project Overview
 
@@ -27,7 +29,7 @@ A small organization needs to migrate its infrastructure to Azure while maintain
 
 | Category | Technologies |
 |---|---|
-| Compute | Azure Virtual Machines, Ubuntu Linux |
+| Compute | Azure Virtual Machines, Ubuntu Linux, Windows Server |
 | Networking | Azure Virtual Network, Subnets, NSGs, Azure Bastion |
 | Identity | Microsoft Entra ID, Managed Identities |
 | Security | Azure RBAC, Azure ABAC |
@@ -36,7 +38,7 @@ A small organization needs to migrate its infrastructure to Azure while maintain
 | Monitoring | Azure Monitor, Log Analytics, Azure Monitor Agent |
 | Alerting | Data Collection Rules, KQL, Action Groups |
 | Administration | Azure Portal, Azure CLI, ARM REST API |
-| Backup and Recovery | Azure Backup — Planned |
+| Backup and Recovery | Azure Backup, Recovery Services Vault |
 
 ## Project Objectives
 
@@ -56,7 +58,11 @@ A small organization needs to migrate its infrastructure to Azure while maintain
 - [x] Validate heartbeat and Syslog ingestion
 - [x] Configure alert rules and Action Groups
 - [x] Verify email notification delivery
-- [ ] Configure backup and recovery
+- [x] Configure backup and recovery
+- [x] Perform a separate VM recovery exercise
+- [ ] Record final checksum comparison and measured recovery time
+- [ ] Resolve failed and pending network security tests
+- [ ] Implement infrastructure as code with Bicep
 - [ ] Complete final infrastructure validation
 - [ ] Complete technical documentation
 
@@ -71,11 +77,17 @@ A small organization needs to migrate its infrastructure to Azure while maintain
 | Resource Group | rg-enterprise-lab-eastus |
 | Virtual Network | vnet-enterprise |
 | Linux Virtual Machine | vm-linux-web01 |
+| Windows Virtual Machine | vm-win-app01 |
+| Azure Bastion | bas-enterprise |
+| Network Security Groups | nsg-web, nsg-backend |
 | Storage Account | stenterpriselab561 |
 | Log Analytics Workspace | law-enterprise-lab-eastus |
 | Data Collection Rule | dcr-enterprise-linux-eastus |
 | Action Group | ag-enterprise-it-ops |
 | Alert Rule | alert-linux-application-failure |
+| Recovery Services Vault | rsv-enterprise-lab-eastus |
+| Backup Policy | bp-enterprise-linux-daily |
+| Restore test target | vm-linux-web01-restored (temporary) |
 
 ## Implementation Phases
 
@@ -94,7 +106,7 @@ A small organization needs to migrate its infrastructure to Azure while maintain
 
 ### Phase 3 — Compute
 
-- Deployed an Ubuntu Linux virtual machine
+- Deployed Ubuntu Linux and Windows Server virtual machines
 - Configured secure SSH authentication
 - Enabled a system-assigned managed identity
 
@@ -124,13 +136,25 @@ A small organization needs to migrate its infrastructure to Azure while maintain
 
 ### Phase 7 — Backup and Disaster Recovery
 
-Status: Planned
+Status: Implemented; recovery exercise documented, final evidence review pending.
 
-- Configure Azure Backup
-- Create backup policies
-- Perform backup validation
-- Test recovery procedures
-- Document recovery objectives
+- Configured a Recovery Services vault and daily backup policy
+- Protected the Linux VM and performed a separate VM restoration exercise
+- Uploaded recovery job, restored VM and data validation screenshots
+- Documented recovery objectives and checksum validation procedure
+- Pending: record matching original/recovered checksums and measured recovery time
+
+### Phase 8 — Final Validation and Infrastructure as Code
+
+Status: Next phase
+
+- Retest failed and pending network/security controls
+- Confirm the alert instance and backup integrity evidence
+- Build a parameterized Bicep deployment in a separate lab resource group
+- Run deployment validation and what-if before provisioning
+- Document cost and cleanup checks
+
+See [automation roadmap](infrastructure/README.md).
 
 ## Monitoring Architecture
 
@@ -148,7 +172,9 @@ flowchart TD
 
 | Validation Test | Result |
 |---|---|
-| Secure VM access through Azure Bastion | PASS |
+| Bastion Linux SSH | PASS |
+| Bastion Windows RDP | FAIL — retest required |
+| Network Watcher cross-subnet isolation | FAIL — retest required |
 | Managed identity authentication | PASS |
 | Authorized blob container access | PASS |
 | Unauthorized blob container access | PASS |
@@ -160,7 +186,9 @@ flowchart TD
 | KQL application error detection | PASS |
 | Email notification delivery | PASS |
 | End-to-end alert firing | Confirmation Pending |
-| Backup and recovery | PENDING |
+| Azure Backup configuration | Implemented |
+| Separate VM restore exercise | Documented; evidence uploaded |
+| SHA-256 comparison and measured RTO | Pending evidence review |
 
 ## Troubleshooting and Incident Management
 
@@ -173,6 +201,8 @@ Technical incidents encountered during deployment were investigated using struct
 | Azure Monitor Agent deployment failure | Required Azure Policy tag missing | Deployed extension using a policy-compliant ARM REST API request |
 | Azure Monitor connectivity failure | Missing working outbound connectivity | Restored outbound communication and verified heartbeat ingestion |
 
+See [INC-001: incorrect resource group](troubleshooting/incident-001.md), [INC-002: SSH key validation](troubleshooting/incident-002.md), and [INC-003: monitoring deployment and connectivity](troubleshooting/incident-003.md).
+
 Detailed incident reports include:
 
 - Observed symptoms
@@ -181,6 +211,23 @@ Detailed incident reports include:
 - Corrective actions
 - Validation results
 - Preventive recommendations
+
+## Project Documentation
+
+| Area | Document |
+|---|---|
+| Planning | [Project planning](docs/01-project-planning.md) |
+| Design | [Network addressing](architecture/network-addressing.md) · [Design decisions](architecture/design-decisions.md) |
+| Governance | [Governance and RBAC](docs/02-governance.md) |
+| Networking | [Network configuration](docs/03-networking.md) |
+| Compute | [VM deployment](docs/04-virtual-machines.md) |
+| Secure administration | [Azure Bastion](docs/07-secure-access.md) |
+| Storage | [Managed identity and ABAC](docs/08-storage-access.md) |
+| Monitoring | [Monitoring and alerting](docs/05-monitoring.md) |
+| Recovery | [Backup and recovery](docs/06-backup-recovery.md) |
+| Validation | [Test results](testing/test-results.md) · [Final checklist](testing/validation-checklist.md) |
+| Cost | [Budget](costs/budget-management.md) · [Cost tracking](costs/cost-estimates.md) · [Cleanup checklist](costs/cleanup.md) |
+| Operations | [Work log](logs/work-log.md) · [Automation roadmap](infrastructure/README.md) |
 
 ## Cost Management
 
@@ -203,6 +250,7 @@ Detailed incident reports include:
 - Managed Identity Authentication
 - Azure Monitor and Log Analytics
 - Kusto Query Language
+- Azure Backup and recovery testing
 - Cloud Networking Troubleshooting
 - ARM REST API Operations
 - Incident Management

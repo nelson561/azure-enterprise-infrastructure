@@ -1,4 +1,3 @@
-
 # Azure Bastion and Secure Administrative Access
 
 ## Project Information
@@ -111,12 +110,12 @@ Commands used:
 
 | Test | Expected Result | Actual Result |
 |---|---|---|
-| Bastion to Linux SSH | Allowed | Pending |
-| Bastion to Windows RDP | Allowed | Pending |
+| Bastion to Linux SSH | Allowed | Pass |
+| Bastion to Windows RDP | Allowed | Fail |
 | Linux to Windows RDP | Denied | Pending |
 | Windows to Linux SSH | Denied | Pending |
-| Network Watcher Bastion traffic | Allowed | Pending |
-| Network Watcher cross-subnet traffic | Denied | Pending |
+| Network Watcher Bastion traffic | Allowed | Pass |
+| Network Watcher cross-subnet traffic | Denied | Fail |
 
 ## Outbound Connectivity
 
@@ -126,7 +125,7 @@ internet connectivity to workload virtual machines.
 Outbound internet connectivity was evaluated
 separately from administrative access.
 
-Test results: Pending.
+The Linux monitoring agent initially could not connect to its public control endpoint over HTTPS. Heartbeat ingestion was subsequently restored. See [INC-003](../troubleshooting/incident-003.md); final egress resource inventory remains to be verified.
 
 ## Cost Management
 
@@ -143,7 +142,7 @@ each project session.
 
 ### Bastion Deployment
 
-![Bastion Deployment](../screenshots/26-bastion-deployment.png)
+Evidence not yet uploaded: `26-bastion-deployment.png`.
 
 ### Bastion Overview
 
@@ -159,11 +158,11 @@ each project session.
 
 ### Windows Connection
 
-![Windows RDP](../screenshots/30-windows-bastion-connection.png)
+Evidence not yet uploaded: `30-windows-bastion-connection.png`.
 
 ### Windows Validation
 
-![Windows Validation](../screenshots/31-windows-system-validation.png)
+Evidence not yet uploaded: `31-windows-system-validation.png`.
 
 ### Network Segmentation
 
@@ -173,9 +172,9 @@ each project session.
 
 ### Network Watcher
 
-![Denied Traffic](../screenshots/34-network-watcher-denied.png)
+Evidence not yet uploaded: `34-network-watcher-denied.png`.
 
-![Allowed Traffic](../screenshots/35-network-watcher-allowed.png)
+Evidence not yet uploaded: `35-network-watcher-allowed.png`.
 
 ## Troubleshooting
 
@@ -195,19 +194,17 @@ issues, NSG misconfigurations and their resolutions.
 
 ## Deployment Validation
 
-- [ ] Azure Bastion deployed
-- [ ] Linux SSH connection successful
+- [x] Azure Bastion deployed
+- [x] Linux SSH connection successful
 - [ ] Windows RDP connection successful
 - [ ] Private IP addresses verified
 - [ ] NSG segmentation validated
 - [ ] Network Watcher tests completed
-- [ ] Outbound connectivity evaluated
+- [x] Outbound connectivity evaluated
 - [ ] Screenshots uploaded
 - [ ] Documentation completed
 - [ ] Paid Bastion resources cleaned up
 
 ## Next Steps
 
-Implement Azure Storage, managed identity
-authentication, Azure RBAC and storage access
-conditions.
+Storage access controls have since been implemented; see [storage access validation](08-storage-access.md). Retest Windows RDP and cross-subnet controls, upload missing evidence, and record outcomes in [test results](../testing/test-results.md).

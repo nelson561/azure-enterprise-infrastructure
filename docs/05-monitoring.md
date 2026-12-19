@@ -16,6 +16,17 @@ flowchart TD
     AG --> Email[Email Notification]
 ```
 
+## Monitoring Resources
+
+| Resource | Name |
+|---|---|
+| Linux VM | vm-linux-web01 |
+| Log Analytics workspace | law-enterprise-lab-eastus |
+| Data Collection Rule | dcr-enterprise-linux-eastus |
+| VM extension | AzureMonitorLinuxAgent |
+
+The extension provisioning state was Succeeded (version 1.46), the agent service was active, and the DCR association was confirmed. Initially the private subnet had no working outbound connectivity; heartbeat ingestion was observed after remediation. See [INC-003](../troubleshooting/incident-003.md).
+
 ## Alert Rule Configuration
 
 | Setting | Value |
@@ -49,7 +60,12 @@ logger -p local0.err -t enterprise-lab "AZ-PRJ-001: Simulated application failur
 | Heartbeat Ingestion | PASS |
 | Syslog Collection | PASS |
 | KQL Error Detection | PASS |
-| Email Notification Delivery | PASS |
+| Email Notification Delivery | PASS — recipient confirmed receipt |
+| End-to-end alert rule firing | Pending — correlate fired alert instance with email |
+
+The Syslog query returned two `local0` error messages from `vm-linux-web01` on December 18, 2026. Heartbeat records were observed approximately once per minute. Email receipt confirms delivery, but the corresponding fired alert instance still needs to be captured to establish end-to-end validation.
+
+See [test results](../testing/test-results.md) and [final validation checklist](../testing/validation-checklist.md).
 
 ## Skills Demonstrated
 

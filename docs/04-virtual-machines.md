@@ -1,4 +1,3 @@
-
 # Azure Virtual Machine Deployment
 
 ## Project Information
@@ -63,7 +62,7 @@ secure administrative authentication and cost controls.
 - SSH key authentication for the Linux workload.
 - Secure password storage for the Windows workload.
 - System-assigned managed identities.
-- Planned administrative access through Azure Bastion.
+- Administrative access through deployed Azure Bastion; Linux SSH passed, Windows RDP requires retesting.
 
 ## Design Rationale
 
@@ -85,8 +84,7 @@ application credentials.
 Explicit outbound connectivity is required for
 private workloads to reach public endpoints.
 
-The outbound connectivity solution will be evaluated
-before installing internet-dependent workloads.
+Monitoring telemetry was restored after outbound connectivity troubleshooting. The final egress resource configuration requires inventory verification; see [INC-003](../troubleshooting/incident-003.md).
 
 ## Cost Management
 
@@ -125,24 +123,22 @@ before installing internet-dependent workloads.
 
 ## Deployment Validation
 
-- [ ] Linux VM successfully deployed
-- [ ] Windows VM successfully deployed
+- [x] Linux VM successfully deployed
+- [x] Windows VM successfully deployed
 - [ ] Correct subnet assignments
 - [ ] Static private IP addresses configured
-- [ ] No public IP addresses assigned
-- [ ] Managed identities enabled
+- [x] No public IP addresses assigned
+- [x] Managed identities enabled (documented)
 - [ ] Auto-shutdown configured
 - [ ] Resource tags verified
 
 ## Connectivity Testing
 
-Pending Azure Bastion deployment and outbound
-connectivity configuration.
+Linux SSH through Azure Bastion passed. Windows RDP failed in the recorded security test; see [test results](../testing/test-results.md).
 
 ## Troubleshooting
 
-Document deployment issues, root causes and
-resolution procedures.
+See [INC-002](../troubleshooting/incident-002.md) for the Linux SSH key deployment error and its resolution.
 
 ## Lessons Learned
 
@@ -157,6 +153,4 @@ resolution procedures.
 
 ## Next Steps
 
-Deploy Azure Bastion and validate secure SSH
-and RDP access to private virtual machines.
-
+Retest RDP and verify the documented VM configuration against the final resource inventory.

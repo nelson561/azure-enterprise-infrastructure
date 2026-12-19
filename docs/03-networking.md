@@ -1,4 +1,3 @@
-
 # Azure Virtual Networking and Security
 
 ## Project Information
@@ -65,8 +64,7 @@ Separate subnets provide logical network segmentation.
 NSGs enforce traffic filtering between workloads
 and restrict unnecessary administrative access.
 
-Azure Bastion will provide secure SSH and RDP
-connectivity in a future deployment phase.
+Azure Bastion was deployed for private SSH and RDP administration. Linux SSH passed; Windows RDP and cross-subnet validation require retesting.
 
 Private workload subnets require an explicit
 outbound connectivity solution where needed.
@@ -75,7 +73,7 @@ outbound connectivity solution where needed.
 
 ### Virtual Network
 
-![VNet](../screenshots/14-virtual-network.png)
+![VNet](../screenshots/02-virtual-network.png)
 
 ### Subnets
 
@@ -99,30 +97,28 @@ outbound connectivity solution where needed.
 
 ## Configuration Validation
 
-- [ ] Virtual network deployed
-- [ ] Three subnets configured
+- [x] Virtual network deployed
+- [x] Three subnets configured
 - [ ] Address spaces verified
-- [ ] Web NSG configured
-- [ ] Backend NSG configured
-- [ ] NSG associations verified
+- [x] Web NSG configured
+- [x] Backend NSG configured
+- [x] NSG associations documented
 - [ ] Required tags verified
 
 ## Connectivity Testing
 
-Pending virtual machine deployment.
+Virtual machines have been deployed. See [security test results](../testing/test-results.md) for pass, fail and pending outcomes.
 
 ## Troubleshooting
 
-Document any deployment errors and resolutions.
+See [INC-001](../troubleshooting/incident-001.md) and [INC-003](../troubleshooting/incident-003.md) for resource placement and outbound connectivity troubleshooting.
 
 ## Lessons Learned
 
-Document technical concepts learned during
-the networking deployment.
+- Subnet-level NSGs centralize traffic filtering.
+- Successful DNS resolution does not prove HTTPS connectivity.
+- Private subnets require an explicit outbound path for services that use public endpoints.
 
 ## Next Steps
 
-Deploy Linux and Windows virtual machines into
-Web_Subnet and Backend_Subnet respectively and
-configure secure administrative connectivity.
-
+Retest Windows RDP through Bastion and cross-subnet isolation, and capture effective NSG rules and the final outbound configuration.

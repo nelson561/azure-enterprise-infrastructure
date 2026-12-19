@@ -1,11 +1,10 @@
-
 # Project 01 - Planning and Requirements
 
 ## Project Information
 - Author: Nelson Presendieu
 - Project ID: AZ-PRJ-001
 - Start Date: December 10, 2026
-- Status: Planning
+- Status: In Progress
 - Target Budget: $50
 - Environment: Personal Azure Lab
 
@@ -31,12 +30,14 @@ infrastructure to support Windows and Linux workloads.
 - Cost management
 
 ## Success Criteria
-- [ ] Infrastructure deployed
+- [x] Infrastructure deployed
 - [ ] Connectivity validated
 - [ ] Security controls tested
-- [ ] Monitoring configured
-- [ ] Backup and recovery tested
-- [ ] Incidents simulated and resolved
+- [x] Monitoring configured
+- [x] Backup configured and separate VM recovery exercise performed
+- [ ] Verify recovery checksum evidence and measured recovery time
+- [x] Incidents simulated and troubleshooting documented
+- [ ] Close outstanding network validation tests
 - [ ] Technical documentation completed
 
 ## Constraints

@@ -1,8 +1,7 @@
-
 # Azure Infrastructure Design Decisions
 
 ## Project: AZ-PRJ-001
-## Status: Planning
+## Status: Implemented design; final validation in progress
 ## Author: Nelson Presendieu
 
 ### Decision 001 - Network Segmentation
@@ -72,9 +71,4 @@ and validate recovery capabilities through restore testing.
 
 ## Validation
 
-All architectural decisions will be validated during
-implementation and testing.
-
-This document will be updated to reflect the final
-deployed infrastructure.
-
+The core architecture is deployed. Final validation is tracked in [test results](../testing/test-results.md) and the [validation checklist](../testing/validation-checklist.md). Network isolation and Windows RDP still require retesting.
