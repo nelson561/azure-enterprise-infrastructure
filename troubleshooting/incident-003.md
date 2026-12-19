@@ -452,8 +452,9 @@ Successful heartbeat ingestion confirmed that Azure Monitor Agent could communic
 | DNS Resolution | PASS |
 | Outbound Telemetry Connectivity | PASS |
 | Heartbeat Ingestion | PASS |
-| Syslog Test Message | PENDING |
-| Automated Alert Validation | PENDING |
+| Syslog Test Message | PASS |
+| Email Notification Delivery | PASS — recipient confirmed |
+| End-to-End Alert Firing | PENDING — correlate fired instance and notification |
 
 ---
 
@@ -477,9 +478,7 @@ Syslog
 | order by TimeGenerated desc
 ```
 
-A matching record will confirm successful Syslog ingestion.
-
-The next phase will configure and validate Azure Monitor alert rules.
+Two matching local0 error records appeared in the Syslog results on December 18, 2026, confirming ingestion. The alert rule and action group were configured and the recipient confirmed receipt of an email. Capture the matching fired alert instance to close end-to-end validation. See [monitoring implementation](../docs/05-monitoring.md).
 
 ---
 
@@ -541,7 +540,7 @@ The next phase will configure and validate Azure Monitor alert rules.
 
 ---
 
-**Document Status:** Heartbeat ingestion restored; Syslog and automated alert validation pending.
+**Document Status:** Heartbeat and Syslog ingestion restored; email delivery confirmed. End-to-end alert firing evidence remains pending.
 
 **Author:** Nelson Presendieu
 

@@ -1,4 +1,3 @@
-
 # Azure Governance and Resource Management
 
 ## Objective
@@ -79,9 +78,6 @@ of least privilege.
 
 ![Security Group](../screenshots/06-security-group.png)
 
-### Role-Based Access Control
-
-
 ## Role-Based Access Control
 
 | Configuration | Value |
@@ -151,9 +147,9 @@ Enforce consistent resource tagging and improve
 governance compliance across the environment.
 
 ## Validation
-- [ ] Policy assignment created
-- [ ] Untagged resource deployment denied
-- [ ] Tagged resource deployment successful
+- [x] Policy assignment created
+- [x] Untagged resource deployment denied
+- [x] Tagged resource deployment successful
 - [ ] Temporary test resources removed
 
 ## Lessons Learned
@@ -165,67 +161,11 @@ configurations comply with organizational rules.
 
 
 
-Commit message: Enforce resource tagging standards with Azure Policy
 
-Step 9 — Update your GitHub work log
-Open your existing logs/work-log.md and append this section.
+## Governance Troubleshooting
 
-## Session 002 - Governance and Resource Management
+- Policy enforcement was initially disabled; enabling enforcement restored policy evaluation.
+- An inherited resource group deletion lock blocked VNet deletion. The lock was removed during authorized troubleshooting; verify the intended lock configuration before final sign-off.
+- The required `Environment` tag blocked an Azure Monitor Agent extension deployment. See [INC-003](../troubleshooting/incident-003.md) for the compliant deployment resolution.
 
-Date:
-Duration:
-Status:
-
-### Objectives
-- Configure Azure cost management
-- Create enterprise resource group
-- Implement resource tagging
-- Create Entra ID test identities
-- Configure group-based RBAC
-- Implement resource locks
-- Configure Azure Policy
-
-### Completed Tasks
--
-
-### Resources Created
--
-
-### Validation Results
--
-
-### Problems Encountered
--
-
-### Troubleshooting & Resolutions
-
-### 1. Azure Policy Not Enforcing
-- **Issue:** Azure Policy was assigned but not enforcing rules.
-- **Cause:** Policy enforcement was disabled.
-- **Resolution:** Enabled enforcement in the policy assignment.
-- **Status:** Resolved ✅
-
-### 2. Unable to Delete Virtual Network (VNet)
-- **Issue:** Azure prevented VNet deletion.
-- **Cause:** An inherited resource lock at the Resource Group scope.
-- **Resolution:** Removed the resource lock from the Resource Group.
-- **Status:** Resolved ✅
-
-### Concepts Learned
-- Azure RBAC and scope inheritance
-- Least-privilege access
-- Microsoft Entra security groups
-- Resource locks
-- Azure Policy
-- Cost governance
-
-### Azure Spending
-Actual spending:
-
-### Next Session
-Virtual network deployment, subnet configuration
-and network security groups.
-
-## Validation Results
-Pending testing.
-
+The group-based Reader assignment is documented above; final read/write tests using the non-administrative account remain to be recorded.

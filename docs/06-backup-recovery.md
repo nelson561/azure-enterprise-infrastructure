@@ -66,15 +66,11 @@ A Recovery Services vault was deployed to centrally manage virtual machine backu
 
 LRS was recommended to minimize backup storage costs within the personal lab environment.
 
-Public network access was not required for standard Azure VM backup and full VM recovery.
+Public network access was intended to be disabled for this Azure VM backup exercise; confirm the deployed setting before final sign-off.
 
 ### Recovery Services Vault Evidence
 
-![Recovery Services Vault](screenshots/recovery-services-vault.png)
-
-### Vault Resource Configuration
-
-![Recovery Services Vault Overview](screenshots/rsv-enterprise-lab-eastus.png)
+![Recovery Services Vault Overview](../screenshots/rsv-enterprise-lab-eastus.png)
 
 ## 7. Backup Policy Configuration
 
@@ -90,7 +86,7 @@ A backup policy was created to automate virtual machine backups and define recov
 | Daily Retention | 7 Days |
 | Instant Restore Retention | 2 Days |
 
-The actual retention settings should be verified against the deployed policy.
+The actual retention settings, storage redundancy and public network access should be verified against the deployed policy and vault. A separate policy configuration screenshot has not yet been uploaded.
 
 The backup policy establishes a consistent backup schedule and determines how long recovery points remain available.
 
@@ -109,7 +105,7 @@ Backup protection was configured for vm-linux-web01 using the existing Recovery 
 
 ### Backup Protection Evidence
 
-![Virtual Machine Backup Protection](screenshots/vm-backup-protection.png)
+![Virtual Machine Backup Protection](../screenshots/vm-backup-protection.png)
 
 ## 9. Prepare Recovery Validation Data
 
@@ -183,7 +179,7 @@ The original virtual machine was not selected for replacement.
 
 ### Restore Job Evidence
 
-![Successful Restore Job](screenshots/08-restore-job-success.png)
+![Successful Restore Job](../screenshots/08-restore-job-success.png)
 
 ## 12. Restored Virtual Machine
 
@@ -193,7 +189,7 @@ This approach allows recovery testing without overwriting the original workload.
 
 ### Restored Virtual Machine Evidence
 
-![Restored Virtual Machine Overview](screenshots/09-restored-vm-overview.png)
+![Restored Virtual Machine Overview](../screenshots/09-restored-vm-overview.png)
 
 ## 13. Recovery Data Validation
 
@@ -221,9 +217,11 @@ The recovered checksum must match the original checksum to confirm successful da
 
 ### Recovery Validation Evidence
 
-![Recovery Data Validation](screenshots/10-recovery-data-validation.png)
+![Recovery Data Validation](../screenshots/10-recovery-data-validation.png)
 
 ## 14. Validation Matrix
+
+The recovery exercise was reported complete and the following screenshots were uploaded. File presence is documented; exact screenshot contents, matching checksum values and elapsed recovery time still require final review. The vault overview screenshot is the vault evidence; `recovery-services-vault.png` is byte-identical to the restore-job screenshot and is retained without a misleading vault caption.
 
 | Validation Test | Evidence |
 |---|---|
@@ -233,8 +231,8 @@ The recovered checksum must match the original checksum to confirm successful da
 | VM Restore Operation | Restore Job Screenshot |
 | Restored Virtual Machine | Restored VM Screenshot |
 | Recovered File | Data Validation Screenshot |
-| SHA-256 Integrity Verification | Compare Original and Restored Checksums |
-| Original VM Preservation | Verify Separate Recovery Target |
+| SHA-256 Integrity Verification | Pending: record original and restored checksums |
+| Original VM Preservation | Separate restore target documented; verify original remains intact |
 
 ## 15. Recovery Objectives
 
@@ -248,7 +246,7 @@ A daily backup policy aims to provide a recovery point approximately every 24 ho
 
 RTO defines the maximum acceptable amount of time required to restore a workload following a failure.
 
-The achieved recovery time should be measured from restore initiation through successful recovery validation.
+The achieved recovery time should be measured from restore initiation through successful recovery validation. Actual elapsed time has not been recorded here.
 
 This lab demonstrates VM-level recovery. It does not represent a complete multi-region disaster recovery implementation.
 
@@ -260,7 +258,7 @@ This lab demonstrates VM-level recovery. It does not represent a complete multi-
 - Azure Bastion used for secure administrative access.
 - Required Azure governance tags applied.
 - Public network exposure minimized.
-- Data integrity evaluated using SHA-256 checksums.
+- SHA-256 data integrity validation procedure documented; final matching values pending.
 
 ## 17. Cost Management
 
@@ -269,7 +267,7 @@ The following cost management practices were incorporated into the recovery desi
 - Limited backup retention.
 - Locally redundant backup storage recommended.
 - Temporary restored virtual machine used for recovery testing.
-- Removal of temporary restored resources after validation.
+- Plan to remove temporary restored resources after validation and preserve required backup data.
 - Preservation of the original virtual machine and required backups.
 - Monitoring Azure backup storage and compute costs.
 
